@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Launcher Infernal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #5a00ff, #1a0033);
+      color: #ffd700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    img.logo {
+      width: 120px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px #ffd700;
+    }
+
+    p {
+      font-size: 1em;
+      margin-bottom: 30px;
+      color: #fff5c0;
+    }
+
+    button {
+      background: #ffd700;
+      border: none;
+      color: #1a0033;
+      font-weight: bold;
+      padding: 12px 30px;
+      border-radius: 12px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background: #ffea70;
+      transform: scale(1.05);
+    }
+
+    /* Estilo de la barra de carga */
+    .progress-container {
+      width: 80%;
+      max-width: 400px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      margin-top: 25px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 10px;
+      background-color: #ffd700;
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.5em;
+      }
+      img.logo {
+        width: 100px;
+      }
+      button {
+        padding: 10px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img src="logo.png" alt="Logo" class="logo" />
+  <h1>Launcher Infernal</h1>
+  <p>Prepárate para unirte al servidor oficial del evento.</p>
+  <button id="startBtn" onclick="iniciarLauncher()">Iniciar</button>
+
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <script>
+    async function iniciarLauncher() {
+      const button = document.getElementById("startBtn");
+      const progressContainer = document.getElementById("progressContainer");
+      const progressBar = document.getElementById("progressBar");
+
+      button.disabled = true;
+      button.textContent = "Preparando...";
+      progressContainer.style.display = "block";
+
+      let progress = 0;
+      const interval = setInterval(() => {
+        if (progress < 100) {
+          progress += Math.random() * 10; // progreso aleatorio
+          if (progress > 100) progress = 100;
+          progressBar.style.width = progress + "%";
+        }
+      }, 300);
+
+      // Esperar 3 segundos simulando descarga
+      await new Promise(resolve => setTimeout(resolve, 3000));
+
+      clearInterval(interval);
+      progressBar.style.width = "100%";
+      button.textContent = "¡Listo! Abriendo...";
+
+      // Enlace de descarga del modpack (Google Drive)
+      const modURL = "https://drive.google.com/uc?export=download&id=1-s4jv_DRLEBI46eCEt20CNQFs32yz7mb";
+      window.open(modURL, "_blank");
+
+      // Esperar 2 segundos antes de abrir Minecraft
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Conexión automática al servidor Bedrock
+      const servidor = "minecraft://?addExternalServer=Infernal%20Server|na81.aternos.me:60240";
+      window.location.href = servidor;
+    }
+  </script>
+</body>
+</html>
